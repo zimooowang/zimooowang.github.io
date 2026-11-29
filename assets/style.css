@@ -444,6 +444,40 @@ sup.mark { font-size: .72em; margin-left: 1px; line-height: 0; }
 }
 
 /* ============================================================
+   Desktop hero right side: just a toned photo with a small caption,
+   no card. Contact links live in the left column (.hero-links).
+   ============================================================ */
+.hero-links { display: none; }
+@media (min-width: 861px) {
+  .hero-links {
+    display: flex; flex-wrap: wrap; gap: 8px 28px;
+    margin: 26px 0 0; font-size: .92rem;
+  }
+  .hero-links a { color: var(--accent-text); font-weight: 500; }
+  .hero-links a:hover { color: var(--text); }
+  .hero-links a i { font-size: .85em; color: var(--accent); transition: transform .25s cubic-bezier(.2,.7,.2,1), color .2s ease; }
+  .hero-links a:hover i { color: var(--text); transform: translate(2px, -2px); }
+  .interests { margin-top: 22px; }
+
+  .profile-card { background: none; padding: 0; border-radius: 0; align-self: start; }
+  .profile-card .rows.links { display: none; }
+  .avatar {
+    aspect-ratio: 4 / 5; border-radius: 6px;
+    background: linear-gradient(170deg, #f3eee4 0%, #e8dfd0 100%);
+  }
+  .avatar img {
+    object-position: 50% 18%;
+    filter: saturate(1.02) sepia(.06) brightness(1.03);
+  }
+  [data-theme="dark"] .avatar img { filter: saturate(.98) sepia(.06) brightness(.94); }
+  [data-theme="dark"] .avatar { background: linear-gradient(170deg, #34312c 0%, #26241f 100%); }
+  .card-caption {
+    margin: 10px 0 0; text-align: left;
+    font-size: .76rem; letter-spacing: .02em; color: var(--text-faint);
+  }
+}
+
+/* ============================================================
    Mobile hero — its own compact layout, not the desktop one shrunk.
    The text column and profile card dissolve (display: contents)
    so their pieces can be re-ordered into one grid:
