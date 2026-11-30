@@ -333,7 +333,7 @@ sup.mark { font-size: .72em; margin-left: 1px; line-height: 0; }
 .pub-rows, .pub .bib { grid-column: 1 / -1; }
 .pub-rows { margin-top: 20px; }
 .pub-rows li { padding: 9px 0; font-size: .84rem; }
-.row-links { display: flex; gap: 18px; }
+.row-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 18px; }
 .row-links a, .bib-toggle {
   font: inherit; font-size: .84rem; font-weight: 400; cursor: pointer;
   color: var(--text-muted); background: none; border: 0; padding: 0;
